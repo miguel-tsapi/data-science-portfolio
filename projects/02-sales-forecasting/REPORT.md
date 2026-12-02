@@ -2,16 +2,37 @@
 
 ## Table of Contents
 
-1. [Introduction](#1-introduction)
-2. [Business Problem and Forecasting Objectives](#2-business-problem-and-forecasting-objectives)
-3. [Dataset Description](#3-dataset-description)
-4. [Initial Data Inspection and Quality Assessment](#4-initial-data-inspection-and-quality-assessment)
-5. [Data Preparation](#5-data-preparation)
-6. [Exploratory Time Series Analysis](#6-exploratory-time-series-analysis)
-7. [Forecasting Methodology](#7-forecasting-methodology)
-8. [Model Evaluation](#8-model-evaluation)
-9. [Results and Discussion](#9-results-and-discussion)
-10. [Conclusion](#10-conclusion)
+- [1. Introduction](#1-introduction)
+- [2. Business Problem and Forecasting Objectives](#2-business-problem-and-forecasting-objectives)
+- [3. Dataset Description](#3-dataset-description)
+- [4. Initial Data Inspection and Quality Assessment](#4-initial-data-inspection-and-quality-assessment)
+- [5. Data Preparation](#5-data-preparation)
+- [6. Exploratory Time Series Analysis](#6-exploratory-time-series-analysis)
+- [7. Forecasting Methodology](#7-forecasting-methodology)
+  - [7.1. Forecasting Experimental Setup](#71-forecasting-experimental-setup)
+  - [7.2. Naive Forecast](#72-naive-forecast)
+  - [7.3. Seasonal Naive Forecast](#73-seasonal-naive-forecast)
+  - [7.4. Moving Average Forecast](#74-moving-average-forecast)
+  - [7.5. Model Implementation and Reproducibility](#75-model-implementation-and-reproducibility)
+  - [7.6. Baseline Modeling Strategy](#76-baseline-modeling-strategy)
+  - [7.7. Advanced Exponential Smoothing Models](#77-advanced-exponential-smoothing-models)
+- [8. Model Evaluation](#8-model-evaluation)
+  - [8.1. Evaluation Metrics](#81-evaluation-metrics)
+  - [8.2. Baseline Model Comparison](#82-baseline-model-comparison)
+  - [8.3. Interpretation of Baseline Results](#83-interpretation-of-baseline-results)
+  - [8.4. Scope of the Baseline Evaluation](#84-scope-of-the-baseline-evaluation)
+- [9. Results and Discussion](#9-results-and-discussion)
+  - [9.1. Main Findings](#91-main-findings)
+  - [9.2. Implications for Forecasting](#92-implications-for-forecasting)
+  - [9.3. Limitations](#93-limitations)
+  - [9.4. Directions for Improvement](#94-directions-for-improvement)
+- [10. Conclusion](#10-conclusion)
+- [11. Final Model Evaluation](#11-final-model-evaluation)
+  - [11.1. Evaluation Methodology](#111-evaluation-methodology)
+  - [11.2. Comparative Model Performance](#112-comparative-model-performance)
+  - [11.3. Results Interpretation](#113-results-interpretation)
+  - [11.4. Visual Comparison](#114-visual-comparison)
+  - [11.5. Conclusion and Limitations](#115-conclusion-and-limitations)
 
 ---
 
@@ -23,7 +44,7 @@ This project investigates historical retail sales data from Corporación Favorit
 
 The analysis focuses on identifying temporal patterns, understanding sales behavior, and evaluating statistical and machine learning approaches for predicting future sales.
 
-The project follows a progressive methodology, beginning with data inspection and preparation before moving towards exploratory time series analysis and predictive modeling. This report documents the completed data-preparation, exploratory-analysis and baseline-forecasting stages. More advanced statistical and machine learning models remain part of the planned continuation of the project.
+The project follows a progressive methodology, beginning with data inspection and preparation before moving towards exploratory time series analysis and predictive modeling. This report documents the data-preparation and exploratory-analysis stages, the development of three baseline forecasting methods, and the subsequent evaluation of three advanced exponential-smoothing models.
 
 ## 2. Business Problem and Forecasting Objectives
 
@@ -48,7 +69,7 @@ The main objectives are:
 - Develop and evaluate baseline forecasting approaches.
 - Establish a reproducible benchmark for subsequent statistical and machine learning models.
 
-The current forecasting experiment is deliberately limited to baseline methods. The explanatory variables listed above have not yet been incorporated into the forecasting models; their use is reserved for subsequent development.
+The forecasting experiment compares three baseline methods with three advanced exponential-smoothing methods. The explanatory variables listed above have not yet been incorporated into the forecasting models; their use remains a possible direction for subsequent development.
 
 The target variable is `sales`, which represents the number of units sold rather than monetary revenue.
 
@@ -382,7 +403,7 @@ The experiment used a chronological training-validation split:
 
 The objective was to predict daily sales over a 16-day forecasting horizon.
 
-Three baseline forecasting models were implemented and evaluated using the same training and validation periods.
+Three baseline forecasting models and three advanced exponential-smoothing models were implemented and evaluated using the same training and validation periods.
 
 ### 7.2. Naive Forecast
 
@@ -487,13 +508,27 @@ The Seasonal Naive model introduces weekly seasonal information.
 
 The Moving Average model provides a smoothed representation of recent sales behavior.
 
-Their comparative performance will guide the selection and development of subsequent forecasting approaches.
+Their comparative performance provides a benchmark for assessing whether more advanced statistical methods improve forecasting accuracy.
+
+### 7.7. Advanced Exponential Smoothing Models
+
+After establishing the baseline benchmark, three statistical exponential-smoothing models were implemented:
+
+- **Simple Exponential Smoothing (SES):** estimates the level of the series and produces a constant forecast over the forecasting horizon.
+- **Holt's Linear Trend Method:** extends exponential smoothing by modelling both the level and the trend. It does not explicitly model weekly seasonality.
+- **Holt-Winters Additive Method:** models the level, trend and an additive seasonal component. A seasonal period of seven days was selected to represent the weekly cycle.
+
+The models were fitted to the Store 45 – GROCERY I training series and generated forecasts for the same 16-day validation period used by the baseline models.
+
+The complete daily training calendar contains four missing observations. For the advanced exponential-smoothing models, these internal training gaps were filled using time-based linear interpolation. Interpolation was restricted to gaps inside the training period; no validation observations were used to fill or modify the training data. The validation targets remained unchanged and were used only for evaluation. This preprocessing choice should be considered when interpreting the results because the fitted advanced models were trained on a series containing four interpolated values, whereas the baseline methods used their respective forecasting procedures and observed historical values.
+
+The fitted forecasts were exported to `outputs/tables/advanced_forecasts_store_45_grocery_i.csv`. Their performance was later compared with the baseline forecasts using a common evaluation script.
 
 ## 8. Model Evaluation
 
 ### 8.1 Evaluation Metrics
 
-The three baseline forecasting models were evaluated on the same 16-day validation period, from July 31 to August 15, 2017.
+The three baseline forecasting models were first evaluated on the same 16-day validation period, from July 31 to August 15, 2017. A final evaluation subsequently compared all six baseline and advanced models on exactly the same dates and actual sales observations.
 
 Three complementary metrics were selected:
 
@@ -541,7 +576,7 @@ The forecast comparison places the three model predictions alongside the observe
 
 The performance chart compares the three models using MAE, RMSE and WAPE. The numerical results underlying the chart are available in `outputs/tables/baseline_model_comparison.csv`.
 
-### 8.3 Interpretation of Results
+### 8.3 Interpretation of Baseline Results
 
 The Seasonal Naive model achieved the best performance across all three evaluation metrics, with an MAE of 1,328.31 units, an RMSE of 1,922.29 units and a WAPE of 12.06%.
 
@@ -555,7 +590,7 @@ These results suggest that, for the selected Store 45 – GROCERY I series, repe
 
 The Seasonal Naive model's WAPE of 12.06% means that the sum of its absolute forecasting errors represents approximately 12.06% of the total actual sales volume over the validation period. It should not be interpreted as the percentage error on every individual day.
 
-### 8.4 Evaluation Scope
+### 8.4 Scope of the Baseline Evaluation
 
 These results concern one store-family combination and one 16-day validation period. They provide an initial comparison of baseline forecasting methods, but they are not sufficient to establish that Seasonal Naive will perform best across all stores and product families.
 
@@ -565,9 +600,9 @@ Further evaluation across additional store-family series and more validation per
 
 ### 9.1 Main Findings
 
-The baseline forecasting experiment shows that, for the selected Store 45 – GROCERY I series and the 16-day validation window, the most recent weekly sales profile was a more useful forecasting reference than either the last single observation or a recursively updated seven-day average.
+The baseline forecasting experiment shows that, for the selected Store 45 – GROCERY I series and the 16-day validation window, the most recent weekly sales profile was a more useful forecasting reference than either the last single observation or a recursively updated seven-day average. The subsequent six-model comparison found that the Holt-Winters additive method achieved the lowest errors overall, narrowly improving on the Seasonal Naive benchmark.
 
-Among the three evaluated approaches, the Seasonal Naive model achieved the lowest forecasting errors across MAE, RMSE and WAPE. This is evidence that the latest observed weekly profile contained useful predictive information for this particular short-term forecasting task. It is not proof that weekly seasonality is equally strong in every store or product family.
+Among the three baseline approaches, the Seasonal Naive model achieved the lowest forecasting errors across MAE, RMSE and WAPE. When the advanced models were added, Holt-Winters achieved the best overall results, with a WAPE of 11.50% compared with 12.06% for Seasonal Naive. This is evidence that modelling the weekly seasonal component alongside the level and trend can improve forecasts for this particular series. It is not proof that the same structure or ranking applies to every store or product family.
 
 The Moving Average model performed better than the standard Naive model but did not capture the weekly structure as effectively as the Seasonal Naive approach.
 
@@ -579,7 +614,7 @@ The results suggest that a forecasting model should account for recurring tempor
 
 In retail sales forecasting, weekly seasonality is a particularly relevant structure to investigate because customer purchasing behaviour may vary depending on the day of the week.
 
-The performance of the Seasonal Naive model provides an initial indication that this structure is useful for the selected series. It also establishes a reference point against which more advanced forecasting approaches can be evaluated.
+The performance of the Seasonal Naive model provides an initial indication that this structure is useful for the selected series. The final comparison shows that Holt-Winters can improve on this benchmark for the same validation window, although the gain is modest and requires confirmation on additional periods and series.
 
 ### 9.3 Limitations
 
@@ -595,9 +630,9 @@ Consequently, the results should be interpreted as an initial baseline experimen
 
 ### 9.4 Directions for Improvement
 
-The next stage will investigate more advanced forecasting approaches and assess whether they improve upon the baseline results.
+The next stage of development can investigate additional forecasting approaches and assess whether their gains remain consistent across different series and validation windows.
 
-Potential directions include:
+Potential directions for further development include:
 
 - Incorporating explanatory variables such as promotions, holidays and transactions.
 - Investigating trend and seasonal components in greater detail.
@@ -613,10 +648,69 @@ This project investigates retail sales forecasting using the Corporación Favori
 
 The work began with data inspection and preparation, followed by exploratory time series analysis to understand the structure and behaviour of daily sales. A dedicated forecasting experiment was then conducted using Store 45 – GROCERY I as a pilot series.
 
-Three baseline forecasting approaches were implemented and evaluated: Naive, Seasonal Naive and a seven-day Moving Average.
+Six forecasting approaches were implemented and compared: Naive, Seasonal Naive, a seven-day Moving Average, Simple Exponential Smoothing, Holt's linear trend method and the additive Holt-Winters method.
 
-The Seasonal Naive model achieved the best results on the selected validation period, outperforming the other two baseline approaches across MAE, RMSE and WAPE. On this pilot series, the result demonstrates the practical value of using a recent weekly profile as a short-term forecasting benchmark. It should not be generalized beyond the tested store-family combination and validation period without further evaluation.
+Among the six models, Holt-Winters achieved the best results on the selected 16-day validation period, with an MAE of 1,266.11, an RMSE of 1,716.48 and a WAPE of 11.50%. It modestly outperformed the strongest baseline, Seasonal Naive, whose WAPE was 12.06%. The relative reduction in WAPE was approximately 4.64%. These results suggest that explicitly modelling weekly seasonality together with the level and trend can improve short-term forecasts for this particular store-family series.
 
-However, the experiment remains limited to one store-family combination and a 16-day validation period. Further testing across multiple series, together with the integration of relevant explanatory variables, will be necessary to assess the robustness and generalizability of the results.
+The findings remain limited to one store-family combination and a single 16-day validation period. In addition, the advanced exponential-smoothing models were fitted after time-based interpolation of four missing observations within the training period. Further testing using rolling-origin validation, multiple stores and product families, and relevant explanatory variables will be necessary to assess robustness and generalizability.
 
-Overall, this project establishes a reproducible forecasting baseline and provides a foundation for more advanced time series modelling and evaluation.
+Overall, the project establishes a reproducible forecasting workflow, documents a comparison between baseline and advanced statistical methods, and provides a foundation for broader retail demand forecasting experiments.
+
+
+## 11. Final Model Evaluation
+
+### 11.1. Evaluation Methodology
+
+Six forecasting models were evaluated on the same 16-day validation period, from July 31 to August 15, 2017, for Store 45 and the GROCERY I product family.
+
+The evaluation combines three baseline models and three advanced forecasting models:
+
+- Naive
+- Seasonal Naive
+- Moving Average
+- Simple Exponential Smoothing (SES)
+- Holt
+- Holt-Winters
+
+All models were evaluated against the same actual sales observations using three performance metrics: Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and Weighted Absolute Percentage Error (WAPE).
+
+### 11.2. Comparative Model Performance
+
+| Rank | Model | MAE | RMSE | WAPE (%) |
+|---:|---|---:|---:|---:|
+| 1 | Holt-Winters | 1,266.11 | 1,716.48 | 11.50 |
+| 2 | Seasonal Naive | 1,328.31 | 1,922.29 | 12.06 |
+| 3 | Simple Exponential Smoothing | 1,710.84 | 2,033.50 | 15.53 |
+| 4 | Holt | 1,738.96 | 2,058.97 | 15.79 |
+| 5 | Moving Average | 1,974.28 | 2,288.67 | 17.93 |
+| 6 | Naive | 5,832.94 | 6,146.91 | 52.96 |
+
+### 11.3. Results Interpretation
+
+Holt-Winters achieved the best overall performance, with a WAPE of 11.50%, an MAE of 1,266.11, and an RMSE of 1,716.48.
+
+It outperformed the Seasonal Naive baseline, which achieved a WAPE of 12.06%. The difference is 0.56 percentage points, equivalent to a relative WAPE reduction of approximately 4.64%.
+
+The results suggest that modelling both trend and weekly seasonality can improve forecasting accuracy for this particular sales series.
+
+The Naive model recorded the weakest performance, with a WAPE of 52.96%, highlighting the importance of accounting for temporal patterns in sales forecasting.
+
+### 11.4. Visual Comparison
+
+The unified forecast dataset is saved as `outputs/tables/all_model_forecasts_store45_grocery_i.csv`, and the ranked metrics are saved as `outputs/tables/final_model_comparison.csv`. The following figures summarize the final evaluation:
+
+**Figure 8 — Actual Sales vs Forecasts**
+
+![Actual Sales vs Forecasts](outputs/figures/08_all_model_forecast_comparison.png)
+
+**Figure 9 — Forecasting Models Performance Comparison**
+
+![Forecasting Models Performance Comparison](outputs/figures/09_final_model_performance.png)
+
+### 11.5. Conclusion and Limitations
+
+Holt-Winters was the best-performing model among the six approaches evaluated for Store 45 and GROCERY I over the selected 16-day validation period.
+
+However, this result should not be generalized to all stores, product families, or forecasting horizons. The evaluation is limited to a single time series and a relatively short validation period.
+
+Further work could include rolling-origin cross-validation, parameter optimization, additional forecasting approaches, and evaluation across multiple stores and product families.

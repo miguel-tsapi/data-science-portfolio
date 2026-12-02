@@ -1,6 +1,9 @@
-Hello, I'm Miguel Tsapi! 👋
+# # Hello, I'm Miguel Tsapi! 👋
 
-Aspiring Data Scientist | Artificial Intelligence | Computer Science
+### Aspiring Data Scientist | Artificial Intelligence | Computer Science
+
+> *"Explore the world, question everything, and let curiosity lead the way."*
+
 
 Welcome to my Data Science portfolio!
 
@@ -10,7 +13,7 @@ My goal is to develop strong analytical and technical skills and learn how to tr
 
 ---
 
-🎯 Areas of Interest
+## 🎯 Areas of Interest
 
 - Data Science
 - Statistical Analysis and Probability
@@ -20,29 +23,29 @@ My goal is to develop strong analytical and technical skills and learn how to tr
 - Predictive Modeling
 - Time Series Analysis and Forecasting
 
-🛠️ Technologies & Tools
+## 🛠️ Technologies & Tools
 
-Programming
+### Programming
 
 - Python
 - SQL
 
-Data Analysis
+### Data Analysis
 
 - NumPy
 - Pandas
 
-Data Visualization
+### Data Visualization
 
 - Matplotlib
 - Seaborn
 
-Machine Learning & Forecasting
+### Machine Learning & Forecasting
 
 - Scikit-learn
 - Statistical Forecasting Methods
 
-Development Tools
+### Development Tools
 
 - Git
 - GitHub
@@ -52,9 +55,9 @@ These technologies represent the tools I use and the skills I am progressively d
 
 ---
 
-📂 Featured Projects
+## 📂 Featured Projects
 
-01. Exploratory Data Analysis & Survival Prediction
+### 01. Exploratory Data Analysis & Survival Prediction
 
 Technologies: Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn
 
@@ -71,11 +74,11 @@ Key Activities:
 
 Status: Completed.
 
-🔗 "View Project" (projects/01-exploratory-data-analysis/)
+🔗 [View Project](https://github.com/miguel-tsapi/data-science-portfolio/tree/main/projects/01-exploratory-data-analysis)
 
 ---
 
-02. Sales Forecasting
+### 02. Sales Forecasting
 
 Technologies: Python, Pandas, NumPy, Matplotlib, Scikit-learn
 
@@ -92,11 +95,11 @@ Key Activities:
 
 Status: Completed.
 
-🔗 "View Project" (projects/02-sales-forecasting/)
+🔗 [View Project](https://github.com/miguel-tsapi/data-science-portfolio/tree/main/projects/02-sales-forecasting)
 
 ---
 
-📚 Currently Learning
+## 📚 Currently Learning
 
 - Mathematics for Machine Learning
 - Advanced Statistics and Probability
@@ -107,13 +110,13 @@ Status: Completed.
 
 ---
 
-🚀 My Objective
+## 🚀 My Objective
 
 To become a skilled Data Scientist capable of combining mathematics, statistics, programming and artificial intelligence to solve real-world problems.
 
 ---
 
-📫 Connect With Me
+### 📫 Connect With Me
 
 - GitHub: "miguel-tsapi" (https://github.com/miguel-tsapi)
 

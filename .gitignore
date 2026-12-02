@@ -230,5 +230,6 @@ projects/02-sales-forecasting/data/raw/*
 !projects/02-sales-forecasting/data/raw/.gitkeep
 
 # Processed datasets
+# Ignore raw and intermediate data, but keep processed datasets
 projects/02-sales-forecasting/data/processed/*
-!projects/02-sales-forecasting/data/processed/.gitkeep
+!projects/02-sales-forecasting/data/processed/*.csv

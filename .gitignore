@@ -233,3 +233,6 @@ projects/02-sales-forecasting/data/raw/*
 # Ignore raw and intermediate data, but keep processed datasets
 projects/02-sales-forecasting/data/processed/*
 !projects/02-sales-forecasting/data/processed/*.csv
+
+# Project 02 - Raw Kaggle datasets
+projects/02-store-sales-forecasting/data/raw/
